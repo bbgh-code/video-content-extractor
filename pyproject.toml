@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-content-extractor"
+version = "1.0.0"
+description = "Extract subtitles and summarize content from any video — fully local, no API key needed."
+readme = "README_zh.md"
+license = {text = "MIT"}
+authors = [{name = "WorkBuddy AI", email = "ai@example.com"}]
+keywords = ["video", "subtitle", "transcription", "whisper", "yt-dlp", "speech-to-text", "douyin", "bilibili", "youtube"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "yt-dlp>=2024.0.0",
+    "openai-whisper>=20240930",
+    "imageio-ffmpeg>=0.5.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov", "ruff"]
+
+[project.scripts]
+video-extract = "video_extractor.cli:main"
+vext = "video_extractor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/user/video-content-extractor"
+Repository = "https://github.com/user/video-content-extractor"
+
+[tool.setuptools.packages.find]
+include = ["video_extractor*"]
+
+[tool.ruff]
+line-length = 100
